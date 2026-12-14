@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hatshepsut Company | Web3 & Luxury Eco-Tourism on Pi Network</title>
+    <meta name="description" content="Hatshepsut Company merges ancient Egyptian heritage in Luxor and Naqada with Web3, Blockchain Digital Tourist Passports, and Pi Network rewards.">
+
+    <!-- Pi Network developer portal validation -->
+    <meta name="pi-validation" content="8d9a2a7f521b903cb3e02379bf087d6296deb5b3b5f5b766e03d074f852c38ac70164a04aacde64da1e79da6d47a33af9941d0da3874634a5e0945e181de8b6b">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Cinzel (Royal Egyptian vibe), Inter (Modern UI), & Cairo (Arabic) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0A0D14',
+                        royalNavy: '#111726',
+                        cardDark: '#161E31',
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            light: '#F3E5AB',
+                            dark: '#AA820A',
+                        },
+                        sand: '#E6D5B8',
+                        piPurple: '#593B8B',
+                        piGold: '#FBB41A'
+                    },
+                    fontFamily: {
+                        royal: ['Cinzel', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        arabic: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0A0D14;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+        [dir="rtl"] body {
+            font-family: 'Cairo', sans-serif;
+        }
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA820A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gold-border-glow {
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.15);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        .gold-border-glow:hover {
+            box-shadow: 0 0 35px rgba(212, 175, 55, 0.3);
+            border-color: rgba(212, 175, 55, 0.7);
+        }
+        .egyptian-pattern {
+            background-image: radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 15px rgba(212, 175, 55, 0.25); }
+            50% { box-shadow: 0 0 30px rgba(212, 175, 55, 0.55); }
+        }
+        .animate-pulse-gold {
+            animation: pulseGlow 3s infinite;
+        }
+    </style>
+</head>
+<body class="egyptian-pattern font-sans antialiased selection:bg-gold selection:text-obsidian">
+
+    <!-- Toast Notification Container (Replaces alert()) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full px-4 pointer-events-none"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="fixed top-0 w-full z-40 bg-obsidian/85 backdrop-blur-md border-b border-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-light via-gold to-gold-dark flex items-center justify-center text-obsidian font-bold text-xl shadow-lg group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-ankh"></i>
+                    </div>
+                    <div>
+                        <span class="font-royal text-xl sm:text-2xl font-bold tracking-wider gold-gradient-text block leading-none" data-i18n="brandName">HATSHEPSUT</span>
+                        <span class="text-[11px] uppercase tracking-[0.2em] text-sand/70 block mt-1" data-i18n="brandSub">Web3 Luxury Tourism</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Links -->
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                    <a href="#passport-demo" class="hover:text-gold transition-colors" data-i18n="navPassport">Digital Passport</a>
+                    <a href="#pillars" class="hover:text-gold transition-colors" data-i18n="navEcosystem">Ecosystem</a>
+                    <a href="#experience" class="hover:text-gold transition-colors" data-i18n="navExperience">Luxor & Naqada</a>
+                    <a href="#business" class="hover:text-gold transition-colors" data-i18n="navBusiness">Business Model</a>
+                </div>
+
+                <!-- Actions: Language Switch & Pi Wallet Connect -->
+                <div class="flex items-center gap-3">
+                    <button id="lang-toggle" onclick="toggleLanguage()" class="px-3 py-2 rounded-lg border border-gold/30 text-gold hover:bg-gold/10 text-xs sm:text-sm font-semibold transition-all cursor-pointer">
+                        العربية
+                    </button>
+                    <button id="wallet-btn" onclick="connectPiWallet()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-piPurple to-[#744BB8] hover:from-[#6946A3] hover:to-[#8258C9] text-white text-xs sm:text-sm font-semibold flex items-center gap-2 shadow-lg border border-piGold/40 transition-all cursor-pointer">
+                        <span class="w-5 h-5 rounded-full bg-piGold text-obsidian font-extrabold text-xs flex items-center justify-center">π</span>
+                        <span id="wallet-btn-text" data-i18n="connectPi">Connect Pi Wallet</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
+        <!-- Ambient Background Glow -->
+        <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-gold/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Hero Content -->
+                <div class="lg:col-span-7 text-center lg:text-start">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-royalNavy border border-gold/30 text-gold text-xs sm:text-sm font-medium mb-6">
+                        <span class="w-2 h-2 rounded-full bg-piGold animate-ping"></span>
+                        <span data-i18n="heroBadge">Built for the Pi Network Ecosystem • Luxor & Naqada</span>
+                    </div>
+
+                    <h1 class="font-royal text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight mb-6">
+                        <span class="block text-white" data-i18n="heroTitle1">Where Ancient Heritage</span>
+                        <span class="gold-gradient-text" data-i18n="heroTitle2">Meets Web3 Luxury</span>
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8" data-i18n="heroDesc">
+                        Hatshepsut Company transforms the tourist journey across Luxor’s monumental temples and the Naqada desert into an interactive, blockchain-verified luxury experience powered by Pi Network Smart Contracts and NFT Digital Passports.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#passport-demo" class="w-full sm:w-auto px-7 py-4 rounded-xl bg-gradient-to-r from-gold-light via-gold to-gold-dark text-obsidian font-bold text-sm sm:text-base shadow-xl hover:brightness-110 transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-passport"></i>
+                            <span data-i18n="ctaExplore">Try Digital Passport</span>
+                        </a>
+                        <a href="#pillars" class="w-full sm:w-auto px-7 py-4 rounded-xl bg-royalNavy hover:bg-cardDark text-sand border border-gold/30 font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-compass"></i>
+                            <span data-i18n="ctaArchitecture">Explore Ecosystem</span>
+                        </a>
+                    </div>
+
+                    <!-- Trust Metrics -->
+                    <div class="grid grid-cols-3 gap-4 mt-12 pt-8 border-t border-slate-800/80 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div class="font-royal text-2xl sm:text-3xl font-bold text-gold">100%</div>
+                            <div class="text-xs text-slate-400 mt-1" data-i18n="stat1">On-Chain Proof of Visit</div>
+                        </div>
+                        <div>
+                            <div class="font-royal text-2xl sm:text-3xl font-bold text-gold">NFTs</div>
+                            <div class="text-xs text-slate-400 mt-1" data-i18n="stat2">Immutable Monument Stamps</div>
+                        </div>
+                        <div>
+                            <div class="font-royal text-2xl sm:text-3xl font-bold text-piGold">Pi + AI</div>
+                            <div class="text-xs text-slate-400 mt-1" data-i18n="stat3">Smart Rewards & Quality</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Hero Interactive Digital Passport Card -->
+                <div id="passport-demo" class="lg:col-span-5">
+                    <div class="bg-gradient-to-b from-royalNavy to-obsidian rounded-3xl p-6 sm:p-8 gold-border-glow animate-pulse-gold relative overflow-hidden">
+                        <!-- Top Passport Header -->
+                        <div class="flex justify-between items-start border-b border-gold/20 pb-5 mb-6">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-gold/10 border border-gold/40 flex items-center justify-center text-gold text-2xl">
+                                    <i class="fa-solid fa-crown"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] uppercase tracking-widest text-gold font-semibold block" data-i18n="passLabel">PI BLOCKCHAIN PASSPORT</span>
+                                    <h2 class="font-royal text-lg font-bold text-white" data-i18n="passHolder">Hatshepsut Explorer #0418</h2>
+                                </div>
+                            </div>
+                            <span id="wallet-badge" class="px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-medium" data-i18n="statusGuest">
+                                Demo Mode
+                            </span>
+                        </div>
+
+                        <!-- Token Balance & GPS Status -->
+                        <div class="grid grid-cols-2 gap-3 mb-6">
+                            <div class="bg-obsidian/70 rounded-2xl p-3.5 border border-slate-800">
+                                <span class="text-xs text-slate-400 block" data-i18n="socialTokensLabel">Social & Pi Rewards</span>
+                                <div class="flex items-center gap-2 mt-1">
+                                    <span class="text-xl font-bold text-piGold" id="pi-balance">25.00 π</span>
+                                    <span class="text-[11px] text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded">+Active</span>
+                                </div>
+                            </div>
+                            <div class="bg-obsidian/70 rounded-2xl p-3.5 border border-slate-800">
+                                <span class="text-xs text-slate-400 block" data-i18n="gpsBandLabel">Smart GPS Wristband</span>
+                                <div class="flex items-center gap-2 mt-1">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                                    <span class="text-sm font-semibold text-white" data-i18n="gpsStatus">Luxor Zone • Safe</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Minted NFT Stamps List -->
+                        <div class="mb-6">
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-sand" data-i18n="stampsTitle">Verified Monument NFTs</span>
+                                <span class="text-xs text-gold font-semibold"><span id="stamp-count">2</span> / 3 Unlocked</span>
+                            </div>
+
+                            <div class="space-y-2.5" id="nft-stamps-list">
+                                <!-- Stamp 1 -->
+                                <div class="flex items-center justify-between p-3 rounded-xl bg-cardDark/90 border border-gold/25">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-9 h-9 rounded-lg bg-gold/15 text-gold flex items-center justify-center">
+                                            <i class="fa-solid fa-landmark"></i>
+                                        </div>
+                                        <div>
+                                            <div class="text-sm font-semibold text-white" data-i18n="stamp1Name">Temple of Hatshepsut</div>
+                                            <div class="text-[11px] text-slate-400">Deir el-Bahari • NFT #8821</div>
+                                        </div>
+                                    </div>
+                                    <span class="text-xs font-semibold text-emerald-400 flex items-center gap-1">
+                                        <i class="fa-solid fa-circle-check"></i> <span data-i18n="verified">Verified</span>
+                                    </span>
+                                </div>
+
+                                <!-- Stamp 2 -->
+                                <div class="flex items-center justify-between p-3 rounded-xl bg-cardDark/90 border border-gold/25">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-9 h-9 rounded-lg bg-gold/15 text-gold flex items-center justify-center">
+                                            <i class="fa-solid fa-sun"></i>
+                                        </div>
+                                        <div>
+                                            <div class="text-sm font-semibold text-white" data-i18n="stamp2Name">Naqada Heliotherapy Camp</div>
+                                            <div class="text-[11px] text-slate-400">Desert Eco-Safari • NFT #8894</div>
+                                        </div>
+                                    </div>
+                                    <span class="text-xs font-semibold text-emerald-400 flex items-center gap-1">
+                                        <i class="fa-solid fa-circle-check"></i> <span data-i18n="verified">Verified</span>
+                                    </span>
+                                </div>
+
+                                <!-- Stamp 3 (Locked until user clicks Simulate QR Scan) -->
+                                <div id="stamp-3-card" class="flex items-center justify-between p-3 rounded-xl bg-obsidian/60 border border-dashed border-slate-700 transition-all">
+                                    <div class="flex items-center gap-3">
+                                        <div id="stamp-3-icon" class="w-9 h-9 rounded-lg bg-slate-800 text-slate-500 flex items-center justify-center">
+                                            <i class="fa-solid fa-qrcode"></i>
+                                        </div>
+                                        <div>
+                                            <div class="text-sm font-semibold text-slate-300" id="stamp-3-title" data-i18n="stamp3Name">Karnak Temple Grand Hypostyle</div>
+                                            <div class="text-[11px] text-slate-500" id="stamp-3-sub" data-i18n="stamp3Sub">Scan on-site QR to mint NFT + 15 π</div>
+                                        </div>
+                                    </div>
+                                    <span id="stamp-3-status" class="text-xs font-medium text-slate-500" data-i18n="locked">Locked</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Simulator Button -->
+                        <button id="scan-qr-btn" onclick="simulateQRScan()" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-piPurple to-[#6E47B0] hover:brightness-110 text-white font-semibold text-sm flex items-center justify-center gap-2.5 shadow-lg border border-gold/30 transition-all cursor-pointer">
+                            <i class="fa-solid fa-expand text-piGold"></i>
+                            <span id="scan-btn-text" data-i18n="simulateQrBtn">Simulate On-Site QR Scan (Mint NFT)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Core Ecosystem Pillars Section -->
+    <section id="pillars" class="py-20 bg-royalNavy/40 border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-gold text-xs font-bold uppercase tracking-[0.25em]" data-i18n="pillarsTag">ECOSYSTEM ARCHITECTURE</span>
+                <h2 class="font-royal text-3xl sm:text-4xl font-bold text-white mt-3 mb-4" data-i18n="pillarsHeading">Four Pillars of Next-Gen Heritage Tourism</h2>
+                <p class="text-slate-400 text-sm sm:text-base" data-i18n="pillarsDesc">
+                    Seamlessly uniting Egyptian hospitality, decentralized identity, and AI-driven quality assurance into one unified platform.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Pillar 1 -->
+                <div class="bg-cardDark/80 rounded-3xl p-8 gold-border-glow transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold text-2xl mb-6">
+                        <i class="fa-solid fa-passport"></i>
+                    </div>
+                    <h3 class="font-royal text-xl font-bold text-white mb-3" data-i18n="p1Title">1. Digital Tourist Passport (Web3 & Pi)</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed" data-i18n="p1Desc">
+                        Built on blockchain technology and linked directly to the traveler's Pi Network wallet. Smart Contracts automatically mint unique, tamper-proof NFTs upon scanning on-site QR codes at archaeological landmarks, creating a verifiable digital legacy.
+                    </p>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="bg-cardDark/80 rounded-3xl p-8 gold-border-glow transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold text-2xl mb-6">
+                        <i class="fa-solid fa-campground"></i>
+                    </div>
+                    <h3 class="font-royal text-xl font-bold text-white mb-3" data-i18n="p2Title">2. Luxury Hospitality & Desert Eco-Safaris</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed" data-i18n="p2Desc">
+                        Strategic partnerships with premier hotels ensure seamless VIP reception upon arrival, transitioning guests from curated cultural tours in Luxor to luxury eco-safari camps and dedicated heliotherapy (sun-healing) retreats in the Naqada desert.
+                    </p>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="bg-cardDark/80 rounded-3xl p-8 gold-border-glow transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold text-2xl mb-6">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <h3 class="font-royal text-xl font-bold text-white mb-3" data-i18n="p3Title">3. Smart GPS Safety, AI & Token Incentives</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed" data-i18n="p3Desc">
+                        Smart GPS wristbands ensure real-time visitor safety across desert trails, while AI monitors service standards. Tourists earn Social Tokens and instant Pi currency rewards redeemable for hotel discounts and exclusive experiences.
+                    </p>
+                </div>
+
+                <!-- Pillar 4 -->
+                <div class="bg-cardDark/80 rounded-3xl p-8 gold-border-glow transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold text-2xl mb-6">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h3 class="font-royal text-xl font-bold text-white mb-3" data-i18n="p4Title">4. Sustainable Multi-Stream Business Model</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed" data-i18n="p4Desc">
+                        Engineered for long-term scalability through nominal Smart Contract verification fees, B2B subscription tiers for partner hotels and tour operators, and high-margin VIP desert wellness and safari packages.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tourist Journey & Experiences Section -->
+    <section id="experience" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+                <div>
+                    <span class="text-gold text-xs font-bold uppercase tracking-[0.25em]" data-i18n="journeyTag">THE GUEST JOURNEY</span>
+                    <h2 class="font-royal text-3xl sm:text-4xl font-bold text-white mt-3" data-i18n="journeyHeading">From Royal Temples to Desert Serenity</h2>
+                </div>
+                <p class="text-slate-400 text-sm max-w-md" data-i18n="journeySub">
+                    Every milestone unlocks new digital collectibles and real-world hospitality privileges.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="rounded-3xl overflow-hidden bg-royalNavy border border-slate-800 group">
+                    <div class="h-48 bg-gradient-to-br from-[#2B2110] via-[#1B1F30] to-obsidian flex items-center justify-center relative overflow-hidden">
+                        <i class="fa-solid fa-hotel text-6xl text-gold/30 group-hover:scale-110 transition-transform duration-500"></i>
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian/80 text-gold text-xs font-semibold border border-gold/30">Step 01</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-royal text-lg font-bold text-white mb-2" data-i18n="step1Title">VIP Hotel Onboarding</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed" data-i18n="step1Desc">
+                            Seamless check-in at partner luxury hotels in Luxor, activation of the Pi Digital Passport, and pairing of the smart GPS safety wristband.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="rounded-3xl overflow-hidden bg-royalNavy border border-slate-800 group">
+                    <div class="h-48 bg-gradient-to-br from-[#33260D] via-[#1D2236] to-obsidian flex items-center justify-center relative overflow-hidden">
+                        <i class="fa-solid fa-monument text-6xl text-gold/30 group-hover:scale-110 transition-transform duration-500"></i>
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian/80 text-gold text-xs font-semibold border border-gold/30">Step 02</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-royal text-lg font-bold text-white mb-2" data-i18n="step2Title">Luxor Monument NFT Minting</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed" data-i18n="step2Desc">
+                            Explore Karnak, Luxor Temple, and Hatshepsut Temple. Scan on-site QR codes to mint commemorative NFTs and earn Pi rewards.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="rounded-3xl overflow-hidden bg-royalNavy border border-slate-800 group">
+                    <div class="h-48 bg-gradient-to-br from-[#3A280C] via-[#1C2133] to-obsidian flex items-center justify-center relative overflow-hidden">
+                        <i class="fa-solid fa-sun-plant-wilt text-6xl text-gold/30 group-hover:scale-110 transition-transform duration-500"></i>
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian/80 text-gold text-xs font-semibold border border-gold/30">Step 03</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-royal text-lg font-bold text-white mb-2" data-i18n="step3Title">Naqada Safari & Heliotherapy</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed" data-i18n="step3Desc">
+                            Embark on luxury desert safaris in Naqada with eco-lodging, natural sun-healing wellness sessions, and Pi token redemptions.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Model & Revenue Streams -->
+    <section id="business" class="py-20 bg-royalNavy/40 border-t border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-gold text-xs font-bold uppercase tracking-[0.25em]" data-i18n="bizTag">SUSTAINABILITY & GROWTH</span>
+                <h2 class="font-royal text-3xl sm:text-4xl font-bold text-white mt-3" data-i18n="bizHeading">Multi-Stream Revenue Architecture</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="p-7 rounded-3xl bg-obsidian border border-gold/20">
+                    <div class="text-gold text-2xl mb-4"><i class="fa-solid fa-file-contract"></i></div>
+                    <h3 class="font-bold text-lg text-white mb-2" data-i18n="rev1Title">Smart Transaction Fees</h3>
+                    <p class="text-slate-400 text-sm" data-i18n="rev1Desc">
+                        Micro-fees generated per on-chain NFT stamp verification, digital passport issuance, and Pi reward settlement.
+                    </p>
+                </div>
+
+                <div class="p-7 rounded-3xl bg-obsidian border border-gold/40 relative">
+                    <span class="absolute -top-3 right-6 px-3 py-0.5 rounded-full bg-gold text-obsidian text-[11px] font-bold uppercase">B2B SaaS</span>
+                    <div class="text-gold text-2xl mb-4"><i class="fa-solid fa-handshake"></i></div>
+                    <h3 class="font-bold text-lg text-white mb-2" data-i18n="rev2Title">Partner Hotel Subscriptions</h3>
+                    <p class="text-slate-400 text-sm" data-i18n="rev2Desc">
+                        Monthly and annual ecosystem memberships for hotels, resorts, and local merchants to accept Pi rewards and attract verified tourists.
+                    </p>
+                </div>
+
+                <div class="p-7 rounded-3xl bg-obsidian border border-gold/20">
+                    <div class="text-gold text-2xl mb-4"><i class="fa-solid fa-gem"></i></div>
+                    <h3 class="font-bold text-lg text-white mb-2" data-i18n="rev3Title">VIP Safari & Wellness Packages</h3>
+                    <p class="text-slate-400 text-sm" data-i18n="rev3Desc">
+                        Curated luxury desert expeditions, private heliotherapy retreats in Naqada, and bespoke cultural concierge services.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-slate-800 bg-obsidian text-center sm:text-start">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-gold/20 border border-gold/40 flex items-center justify-center text-gold">
+                    <i class="fa-solid fa-ankh"></i>
+                </div>
+                <div>
+                    <span class="font-royal font-bold text-white tracking-wider" data-i18n="footerBrand">HATSHEPSUT COMPANY</span>
+                    <p class="text-xs text-slate-400" data-i18n="footerLoc">Luxor & Naqada, Egypt • Powered by Pi Network</p>
+                </div>
+            </div>
+
+            <div class="text-xs text-slate-500">
+                &copy; 2026 Hatshepsut Company. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Logic & Bilingual Dictionary -->
+    <script>
+        let currentLang = 'en';
+        let piBalance = 25.00;
+        let isWalletConnected = false;
+        let isKarnakUnlocked = false;
+
+        const translations = {
+            en: {
+                brandName: "HATSHEPSUT",
+                brandSub: "Web3 Luxury Tourism",
+                navPassport: "Digital Passport",
+                navEcosystem: "Ecosystem",
+                navExperience: "Luxor & Naqada",
+                navBusiness: "Business Model",
+                connectPi: "Connect Pi Wallet",
+                connectedPi: "Pi Connected (@explorer)",
+                heroBadge: "Built for the Pi Network Ecosystem • Luxor & Naqada",
+                heroTitle1: "Where Ancient Heritage",
+                heroTitle2: "Meets Web3 Luxury",
+                heroDesc: "Hatshepsut Company transforms the tourist journey across Luxor’s monumental temples and the Naqada desert into an interactive, blockchain-verified luxury experience powered by Pi Network Smart Contracts and NFT Digital Passports.",
+                ctaExplore: "Try Digital Passport",
+                ctaArchitecture: "Explore Ecosystem",
+                stat1: "On-Chain Proof of Visit",
+                stat2: "Immutable Monument Stamps",
+                stat3: "Smart Rewards & Quality",
+                passLabel: "PI BLOCKCHAIN PASSPORT",
+                passHolder: "Hatshepsut Explorer #0418",
+                statusGuest: "Demo Mode",
+                statusVerified: "Pi Verified",
+                socialTokensLabel: "Social & Pi Rewards",
+                gpsBandLabel: "Smart GPS Wristband",
+                gpsStatus: "Luxor Zone • Safe",
+                stampsTitle: "Verified Monument NFTs",
+                stamp1Name: "Temple of Hatshepsut",
+                stamp2Name: "Naqada Heliotherapy Camp",
+                stamp3Name: "Karnak Temple Grand Hypostyle",
+                stamp3Sub: "Scan on-site QR to mint NFT + 15 π",
+                stamp3SubUnlocked: "Karnak Precinct • NFT #8942",
+                verified: "Verified",
+                locked: "Locked",
+                simulateQrBtn: "Simulate On-Site QR Scan (Mint NFT)",
+                qrScannedDone: "All Landmarks Verified on Pi Chain!",
+                pillarsTag: "ECOSYSTEM ARCHITECTURE",
+                pillarsHeading: "Four Pillars of Next-Gen Heritage Tourism",
+                pillarsDesc: "Seamlessly uniting Egyptian hospitality, decentralized identity, and AI-driven quality assurance into one unified platform.",
+                p1Title: "1. Digital Tourist Passport (Web3 & Pi)",
+                p1Desc: "Built on blockchain technology and linked directly to the traveler's Pi Network wallet. Smart Contracts automatically mint unique, tamper-proof NFTs upon scanning on-site QR codes at archaeological landmarks, creating a verifiable digital legacy.",
+                p2Title: "2. Luxury Hospitality & Desert Eco-Safaris",
+                p2Desc: "Strategic partnerships with premier hotels ensure seamless VIP reception upon arrival, transitioning guests from curated cultural tours in Luxor to luxury eco-safari camps and dedicated heliotherapy (sun-healing) retreats in the Naqada desert.",
+                p3Title: "3. Smart GPS Safety, AI & Token Incentives",
+                p3Desc: "Smart GPS wristbands ensure real-time visitor safety across desert trails, while AI monitors service standards. Tourists earn Social Tokens and instant Pi currency rewards redeemable for hotel discounts and exclusive experiences.",
+                p4Title: "4. Sustainable Multi-Stream Business Model",
+                p4Desc: "Engineered for long-term scalability through nominal Smart Contract verification fees, B2B subscription tiers for partner hotels and tour operators, and high-margin VIP desert wellness and safari packages.",
+                journeyTag: "THE GUEST JOURNEY",
+                journeyHeading: "From Royal Temples to Desert Serenity",
+                journeySub: "Every milestone unlocks new digital collectibles and real-world hospitality privileges.",
+                step1Title: "VIP Hotel Onboarding",
+                step1Desc: "Seamless check-in at partner luxury hotels in Luxor, activation of the Pi Digital Passport, and pairing of the smart GPS safety wristband.",
+                step2Title: "Luxor Monument NFT Minting",
+                step2Desc: "Explore Karnak, Luxor Temple, and Hatshepsut Temple. Scan on-site QR codes to mint commemorative NFTs and earn Pi rewards.",
+                step3Title: "Naqada Safari & Heliotherapy",
+                step3Desc: "Embark on luxury desert safaris in Naqada with eco-lodging, natural sun-healing wellness sessions, and Pi token redemptions.",
+                bizTag: "SUSTAINABILITY & GROWTH",
+                bizHeading: "Multi-Stream Revenue Architecture",
+                rev1Title: "Smart Transaction Fees",
+                rev1Desc: "Micro-fees generated per on-chain NFT stamp verification, digital passport issuance, and Pi reward settlement.",
+                rev2Title: "Partner Hotel Subscriptions",
+                rev2Desc: "Monthly and annual ecosystem memberships for hotels, resorts, and local merchants to accept Pi rewards and attract verified tourists.",
+                rev3Title: "VIP Safari & Wellness Packages",
+                rev3Desc: "Curated luxury desert expeditions, private heliotherapy retreats in Naqada, and bespoke cultural concierge services.",
+                footerBrand: "HATSHEPSUT COMPANY",
+                footerLoc: "Luxor & Naqada, Egypt • Powered by Pi Network"
+            },
+            ar: {
+                brandName: "شركة حتشبسوت",
+                brandSub: "السياحة الفاخرة والويب الثالث",
+                navPassport: "الجواز الرقمي",
+                navEcosystem: "منظومة العمل",
+                navExperience: "الأقصر ونقادة",
+                navBusiness: "نموذج الربح",
+                connectPi: "ربط محفظة Pi",
+                connectedPi: "متصل بمحفظة Pi",
+                heroBadge: "مبني لبيئة Pi Network • الأقصر وصحراء نقادة",
+                heroTitle1: "حين يلتقي التراث المصري العريق",
+                heroTitle2: "بفخامة تقنيات الويب الثالث",
+                heroDesc: "تقدم شركة حتشبسوت منظومة سياحية وتقنية متكاملة تحول رحلة السائح في معابد الأقصر وصحراء نقادة إلى تجربة تفاعلية فاخرة موثقة عبر البلوكشين والعقود الذكية لـ Pi Network.",
+                ctaExplore: "جرّب الجواز الرقمي",
+                ctaArchitecture: "استكشف المنظومة",
+                stat1: "توثيق لحظي للزيارات",
+                stat2: "أختام NFT غير قابلة للتلاعب",
+                stat3: "مكافآت Pi وجودة بالذكاء الاصطناعي",
+                passLabel: "جواز السفر السياحي الرقمي (PI)",
+                passHolder: "مستكشف حتشبسوت #0418",
+                statusGuest: "وضع العرض",
+                statusVerified: "موثق عبر Pi",
+                socialTokensLabel: "الرموز الاجتماعية ومكافآت Pi",
+                gpsBandLabel: "سوار التتبع الذكي GPS",
+                gpsStatus: "نطاق الأقصر • آمن",
+                stampsTitle: "أختام المعالم الموثقة (NFTs)",
+                stamp1Name: "معبد الملكة حتشبسوت",
+                stamp2Name: "مخيم الاستشفاء الشمسي بنقادة",
+                stamp3Name: "بهو الأعمدة بمعبد الكرنك",
+                stamp3Sub: "امسح كود QR بالموقع لإصدار NFT + 15 π",
+                stamp3SubUnlocked: "مجمع معابد الكرنك • NFT #8942",
+                verified: "موثق",
+                locked: "مغلق",
+                simulateQrBtn: "محاكاة مسح كود QR بالموقع (إصدار NFT)",
+                qrScannedDone: "تم توثيق جميع المعالم على البلوكشين!",
+                pillarsTag: "هيكل المنظومة",
+                pillarsHeading: "الركائز الأربع لسياحة التراث الذكية",
+                pillarsDesc: "دمج متكامل بين الضيافة المصرية الفاخرة، الهوية الرقمية اللامركزية، ومراقبة الجودة بالذكاء الاصطناعي.",
+                p1Title: "1. جواز السفر السياحي الرقمي (Web3 & Pi)",
+                p1Desc: "مبني على البلوكشين ومرتبط بمحفظة Pi Network للسائح. تُصدر العقود الذكية رموز NFT فريدة غير قابلة للتلاعب بمجرد مسح كود QR في كل معلم أثري لتوثيق الزيارة.",
+                p2Title: "2. الضيافة الفاخرة وسفاري الصحراء البيئية",
+                p2Desc: "شراكات استراتيجية مع الفنادق الكبرى لضمان استقبال VIP، تمتد من الجولات الثقافية في الأقصر إلى رحلات السفاري الفاخرة ونقاط الاستشفاء الشمسي في صحراء نقادة.",
+                p3Title: "3. أساور GPS الذكية والذكاء الاصطناعي",
+                p3Desc: "تتبع لحظي عبر أساور GPS لضمان سلامة الزوار في المسارات الصحراوية، مع ذكاء اصطناعي لمراقبة الجودة، ومنح رموز اجتماعية ومكافآت Pi قابلة للاستبدال.",
+                p4Title: "4. نموذج عمل مستدام ومتعدد المصادر",
+                p4Desc: "مصمم للنمو المستمر عبر رسوم رمزية على المعاملات الذكية، باقات اشتراك سنوية للفنادق والشركاء، وباقات سياحية فاخرة (VIP) للسفاري والاستشفاء.",
+                journeyTag: "رحلة السائح",
+                journeyHeading: "من عظمة المعابد إلى صفاء الصحراء",
+                journeySub: "كل محطة سياحية تمنح الزائر أصولاً رقمية فريدة ومزايا ضيافة حصرية.",
+                step1Title: "استقبال الفنادق وتفعيل الجواز",
+                step1Desc: "تسكين فندقي راقٍ في الأقصر مع تفعيل الجواز الرقمي على محفظة Pi وتسليم سوار التتبع الذكي GPS.",
+                step2Title: "توثيق معابد الأقصر كـ NFT",
+                step2Desc: "زيارة الكرنك ومعبد الأقصر والدير البحري، ومسح أكواد QR لامتلاك أختام رقمية وكسب عملات Pi.",
+                step3Title: "سفاري نقادة والاستشفاء الشمسي",
+                step3Desc: "تجربة إقامة بيئية فاخرة في صحراء نقادة مع جلسات استشفاء طبيعية واستبدال المكافآت لدى الشركاء.",
+                bizTag: "الاستدامة والنمو",
+                bizHeading: "مصادر دخل متنوعة وقابلة للتوسع",
+                rev1Title: "رسوم المعاملات الذكية",
+                rev1Desc: "رسوم رمزية تُحصّل عند إصدار كل ختم NFT وتوثيق المعاملات وتسوية المكافآت عبر العقود الذكية.",
+                rev2Title: "اشتراكات الفنادق والشركاء",
+                rev2Desc: "باقات اشتراك شهرية وسنوية للفنادق والمنتجعات للانضمام للمنصة وقبول مكافآت Pi وجذب السياح.",
+                rev3Title: "باقات السفاري والاستشفاء (VIP)",
+                rev3Desc: "برامج سياحية حصرية تجمع بين الرفاهية الصحراوية في نقادة والخدمات السياحية الخاصة.",
+                footerBrand: "شركة حتشبسوت",
+                footerLoc: "الأقصر ونقادة، مصر • مدعوم بتقنية Pi Network"
+            }
+        };
+
+        function showToast(message, type = 'gold') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const borderClass = type === 'pi' ? 'border-piGold bg-piPurple/95 text-white' : 'border-gold bg-royalNavy/95 text-sand';
+
+            toast.className = `pointer-events-auto p-4 rounded-2xl border ${borderClass} shadow-2xl backdrop-blur-md text-sm font-medium flex items-center gap-3 transform transition-all duration-300 translate-y-2 opacity-0`;
+            toast.innerHTML = `
+                <i class="fa-solid ${type === 'pi' ? 'fa-coins text-piGold' : 'fa-circle-check text-gold'} text-lg"></i>
+                <span>${message}</span>
+            `;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'ar' : 'en';
+            const htmlEl = document.documentElement;
+            htmlEl.setAttribute('lang', currentLang);
+            htmlEl.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+
+            document.getElementById('lang-toggle').textContent = currentLang === 'en' ? 'العربية' : 'English';
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    if (key === 'connectPi' && isWalletConnected) {
+                        el.textContent = translations[currentLang].connectedPi;
+                    } else if (key === 'statusGuest' && isWalletConnected) {
+                        el.textContent = translations[currentLang].statusVerified;
+                    } else if (key === 'stamp3Sub' && isKarnakUnlocked) {
+                        el.textContent = translations[currentLang].stamp3SubUnlocked;
+                    } else if (key === 'locked' && isKarnakUnlocked) {
+                        el.textContent = translations[currentLang].verified;
+                    } else if (key === 'simulateQrBtn' && isKarnakUnlocked) {
+                        el.textContent = translations[currentLang].qrScannedDone;
+                    } else {
+                        el.textContent = translations[currentLang][key];
+                    }
+                }
+            });
+        }
+
+        function connectPiWallet() {
+            if (isWalletConnected) {
+                showToast(currentLang === 'en' ? 'Pi Wallet is already connected!' : 'محفظة Pi متصلة بالفعل!', 'pi');
+                return;
+            }
+            isWalletConnected = true;
+            document.getElementById('wallet-btn-text').textContent = translations[currentLang].connectedPi;
+            const badge = document.getElementById('wallet-badge');
+            badge.textContent = translations[currentLang].statusVerified;
+            badge.className = 'px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-medium';
+
+            showToast(
+                currentLang === 'en'
+                    ? 'Connected to Pi Network Testnet Wallet!'
+                    : 'تم الربط بنجاح مع محفظة Pi Network!',
+                'pi'
+            );
+        }
+
+        function simulateQRScan() {
+            if (isKarnakUnlocked) {
+                showToast(
+                    currentLang === 'en'
+                        ? 'Karnak NFT is already minted in your Digital Passport!'
+                        : 'تم إصدار ختم معبد الكرنك بالفعل في جوازك الرقمي!',
+                    'gold'
+                );
+                return;
+            }
+
+            isKarnakUnlocked = true;
+            piBalance += 15.00;
+            document.getElementById('pi-balance').textContent = piBalance.toFixed(2) + ' π';
+            document.getElementById('stamp-count').textContent = '3';
+
+            const card = document.getElementById('stamp-3-card');
+            card.className = 'flex items-center justify-between p-3 rounded-xl bg-cardDark/90 border border-gold/50 transition-all';
+
+            const icon = document.getElementById('stamp-3-icon');
+            icon.className = 'w-9 h-9 rounded-lg bg-gold/20 text-gold flex items-center justify-center';
+            icon.innerHTML = '<i class="fa-solid fa-gopuram"></i>';
+
+            document.getElementById('stamp-3-title').className = 'text-sm font-semibold text-white';
+            const sub = document.getElementById('stamp-3-sub');
+            sub.className = 'text-[11px] text-slate-400';
+            sub.textContent = translations[currentLang].stamp3SubUnlocked;
+
+            const status = document.getElementById('stamp-3-status');
+            status.className = 'text-xs font-semibold text-emerald-400 flex items-center gap-1';
+            status.innerHTML = `<i class="fa-solid fa-circle-check"></i> <span>${translations[currentLang].verified}</span>`;
+
+            const btn = document.getElementById('scan-qr-btn');
+            btn.classList.remove('from-piPurple', 'to-[#6E47B0]');
+            btn.classList.add('from-emerald-600', 'to-emerald-700');
+            document.getElementById('scan-btn-text').textContent = translations[currentLang].qrScannedDone;
+
+            showToast(
+                currentLang === 'en'
+                    ? 'Smart Contract Executed: Karnak NFT Minted + 15 π Rewarded!'
+                    : 'تم تنفيذ العقد الذكي: إصدار NFT معبد الكرنك + مكافأة 15 π!',
+                'pi'
+            );
+        }
+    </script>
+</body>
+</html>
